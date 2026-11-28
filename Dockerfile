@@ -15,6 +15,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get install -y -qq --no
     apt-utils \
     ca-certificates \
     curl \
+    fontconfig \
     git \
     git-lfs \
     iputils-ping \
