@@ -31,6 +31,20 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get install -y -qq --no
 
 RUN git lfs install --system
 
+# System dependencies for Cypress (https://on.cypress.io/required-dependencies), package names for Ubuntu 24.04 and later.
+# Without them Cypress stops with "spawn Xvfb ENOENT". Installed with recommends, as verified on the running agents.
+RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get install -y -qq \
+    libgtk2.0-0t64 \
+    libgtk-3-0t64 \
+    libgbm-dev \
+    libnotify-dev \
+    libnss3 \
+    libxss1 \
+    libasound2t64 \
+    libxtst6 \
+    xauth \
+    xvfb
+
 RUN DEBIAN_FRONTEND=noninteractive mkdir -p /etc/apt/keyrings && \
  curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg && \
  wget -q "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb" && \
